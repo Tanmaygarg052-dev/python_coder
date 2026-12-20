@@ -1,1 +1,2 @@
-Its my first code
+Some basic python codes for beginners
+
