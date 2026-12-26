@@ -1,25 +1,32 @@
-def costumer_list():
-    store={}
+def read_number(prompt):
     while True:
-        a=input("Enter costumer name: ")
-        if a!="":
-            cst= int(input("Enter the cost: "))
-            itm=int(input("Enter no. of items: "))
-            ph=int(input("Enter the phone number: "))
-            store[a]={}
-            store[a]["cost"]=cst
-            store[a]["item"]=itm
-            store[a]["phone number"]=ph
-        else:
+        value = input(prompt).strip()
+        if value.isdecimal():
+            return int(value)
+        print("Please enter a whole number")
+
+def customer_list():
+    store = {}
+    while True:
+        name = input("Enter customer name (blank to stop): ").strip()
+        if name == "":
             break
+        store[name] = {
+            "cost": read_number("Enter the cost: "),
+            "items": read_number("Enter no. of items: "),
+            "phone number": input("Enter the phone number: ").strip()
+        }
     return store
 
-my_store=costumer_list()
+my_store = customer_list()
+
 while True:
-    a=input("Which costumer do you want to see: ")
-    if a!="":
-        b=input("What do you want to see: ")
-        print(my_store[a][b.lower()])
-    else:
-        print("Thankyou")
+    name = input("Which customer do you want to see (blank to exit): ").strip()
+    if name == "":
+        print("Thank you")
         break
+    if name not in my_store:
+        print("Customer not found")
+        continue
+    field = input("What do you want to see (cost/items/phone number): ").strip().lower()
+    print(my_store[name].get(field, "No such field"))
